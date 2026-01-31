@@ -222,7 +222,11 @@ maclarian vt create <source> <destination> [options]
 - BaseMap: `_0`, `_basemap`, `_bm`, `_base`, `_BaseMap`
 - NormalMap: `_1`, `_normalmap`, `_nm`, `_normal`, `_NormalMap`
 - PhysicalMap: `_2`, `_physicalmap`, `_pm`, `_physical`, `_PhysicalMap`
+
 </details>
+
+> [!CAUTION]
+> Creating custom virtual textures (.gts/.gtp files) is not recommended for macOS because they need to be injected into the game using the [BG3 Script Extender](https://github.com/Norbyte/bg3se/blob/main/Docs/VirtualTextures.md), which is Windows-only. [BG3SE-macOS](https://github.com/tdimino/bg3se-macos) is a macOS port of the original Windows version, but it's in active development and custom virtual textures may not be fully supported yet.
 
 ## `loca search` - Localization file search
 
