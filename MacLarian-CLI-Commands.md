@@ -206,7 +206,6 @@ maclarian vt create <source> <destination> [options]
 | `--normal` | Path | No | Auto-detect | Normal map DDS (if not auto-detected) |
 | `--physical` | Path | No | Auto-detect | Physical map DDS (if not auto-detected) |
 | `-c/--compression` | String | No | `fastlz` | Compression: `raw` or `fastlz` |
-| `--no-embed-mip` | Flag | No | false | Disable mip level embedding |
 
 </div>
 
