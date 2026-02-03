@@ -9,8 +9,8 @@
 maclarian pak list <source> [options]
 ```
 
-| Argument/Option | Type | Required | Default | Description |
-|-----------------|------|----------|---------|-------------|
+| Argument/Option | Type | Required | Description |
+|-----------------|------|----------|-------------|
 | `<source>` | Path | Yes | - | PAK file |
 | `-f/--filter` | String | No | - | Glob pattern (auto-detects and normalizes UUIDs) |
 | `-d/--detailed` | Flag | No | false | Show sizes and compression ratios |
@@ -50,7 +50,7 @@ maclarian pak create <source> <destination> [options]
 |-----------------|------|----------|---------|-------------|
 | `<source>` | Path(s) | Yes | - | Directory(ies) to pack (use wildcards for batch creation) |
 | `<destination>` | Path | Yes | - | Output PAK file (single) or directory (batch) |
-| `-c/--compression` | String | No | `lz4` | Compression: `lz4`, `zlib`, or `none` |
+| `-c/--compression` | String | none | `lz4` | Compression: `lz4`, `zlib`, or `none` |
 | `-q/--quiet` | Flag | No | - | Suppress progress |
 | `-h/--help` | Flag | No | - | Print help |
 
