@@ -273,6 +273,22 @@ maclarian mods meta <source> [options]
   - Sanitizes folder names (ex: "Shadowheart's Hair" becomes `Shadowhearts_Hair`)
     - Name of mod is unaffected (ex: "Shadowheart's Hair" stays "Shadowheart's Hair")
   - Defaults to version 1.0.0.0, which is auto-converted to [Version64 int64 format](https://bg3.wiki/wiki/Modding:Creating_meta.lsx)
+    
+### Validate mod structure                                                                                                                                                                   
+                                                                                                                                                                                               
+<div align="center">                                                                                                                                                                         
+                                                                                                                                                                                               
+```bash                                                                                                                                                                                      
+maclarian mods validate <source>  
+```
+
+| Argument/Option | Type | Required |  Description |
+|-----------------|------|----------|-------------|
+| `<source>` | Path | Yes | Path to .pak file or mod directory |
+| `--paks-only` | Flag | No | Only check .pak files (skip directories) |
+| `--dirs-only` | Flag | No | Only check directories (skip .pak files) |
+
+</div>
 
 ### Package a mod for importing into [BaldursModManager](https://github.com/revblaze/BaldursModManager)
 
@@ -296,35 +312,25 @@ maclarian mods package <source> <destination> [options]
   - <source> is a .pak file: Reads meta.lsx from within, calculates MD5, copies .pak         
   - <source> is a mod directory: Finds .pak file and `meta.lsx`, copies .pak                                                          
   - Output structure: `<destination>/ModName/ModName.pak` + `info.json `                                                     
-  - With -c zip: Creates `<destination>/ModName.zip` containing the above                                             
-  - With -c 7z: Creates `<destination>/ModName.7z`
-    
-### Validate mod structure                                                                                                                                                                   
-                                                                                                                                                                                               
+  - With `-c zip`: Creates `<destination>/ModName.zip` containing the above                                             
+  - With `-c 7z`: Creates `<destination>/ModName.7z`
+
+### Find conflicts between mods
+
 <div align="center">                                                                                                                                                                         
                                                                                                                                                                                                
 ```bash                                                                                                                                                                                      
-maclarian mods validate <source>  
+maclarian mods conflicts <source1> <source2> [more sources...] [options]
 ```
 
-| Argument/Option | Type | Required | Default | Description |
-|-----------------|------|----------|---------|-------------|
-| `<source>` | Path | Yes | - | Path to .pak file or mod directory |
+| Argument/Option | Type | Required |  Description |
+|-----------------|------|----------|-------------|
+| `<sources>` | Path | Path(s) | Path to .pak files or mod directories to compare |
 
 </div>
 
-### Searches for custom virtual textures within mod directories or mod .paks
-                                                                                                                                                                                               
-<div align="center">                                                                                                                                                                         
-                                                                                                                                                                                               
-```bash                                                                                                                                                                                      
-maclarian mods vtex <source>  
-```
-
-| Argument/Option | Type | Required | Default | Description |
-|-----------------|------|----------|---------|-------------|
-| `<source>` | Path | Yes | - | Mod directory(ies) or .pak file(s) to scan |
-
-</div>
+**Notes:**
+  - Compares file lists across multiple mods
+  - Reports files that appear in more than one mod (potential conflicts)
 
 </details>
