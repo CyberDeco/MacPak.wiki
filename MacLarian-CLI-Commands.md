@@ -284,9 +284,7 @@ maclarian mods validate <source>
 
 | Argument/Option | Type | Required |  Description |
 |-----------------|------|----------|-------------|
-| `<source>` | Path | Yes | Path to .pak file or mod directory |
-| `--paks-only` | Flag | No | Only check .pak files (skip directories) |
-| `--dirs-only` | Flag | No | Only check directories (skip .pak files) |
+| `<source>` | Path | Yes | Path to .pak file(s) or mod directory(ies) |
 
 </div>
 
